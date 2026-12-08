@@ -1,9 +1,16 @@
-FROM node:hydrogen-buster
-COPY graphserver.js .
+
+FROM node:18.20.5-alpine3.19
+
+WORKDIR /app
+
 COPY package.json .
+RUN npm install
+
+COPY graphserver.js .
 COPY UScities.json .
-RUN npm install &&\
-    apk update &&\
-    apk upgrade
-EXPOSE  4000
-CMD node graphserver.js
+
+RUN apk update && apk upgrade
+
+EXPOSE 4000
+
+CMD ["node", "graphserver.js"]
