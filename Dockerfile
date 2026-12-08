@@ -1,5 +1,5 @@
 
-FROM node:18.20.5-alpine3.19
+FROM node:26.13.1-alpine3.25
 
 WORKDIR /app
 
@@ -9,7 +9,7 @@ RUN npm install
 COPY graphserver.js .
 COPY UScities.json .
 
-RUN apk update && apk upgrade
+RUN apk update && apk upgrade --no-cache
 
 EXPOSE 4000
 
